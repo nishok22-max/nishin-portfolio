@@ -16,8 +16,8 @@ export default function Error({
   return (
     <div
       style={{
-        background: "#0a0a0a",
-        color: "#f2f2f2",
+        background: "#f5f7f9",
+        color: "#0d1117",
         minHeight: "100vh",
         display: "flex",
         flexDirection: "column",
@@ -28,7 +28,7 @@ export default function Error({
         gap: "1rem",
       }}
     >
-      <h1 style={{ color: "#bde85a", fontSize: "1.5rem" }}>Runtime Error</h1>
+      <h1 style={{ color: "#0d1117", fontSize: "1.5rem" }}>Runtime Error</h1>
       <pre
         style={{
           background: "#111",
@@ -39,7 +39,7 @@ export default function Error({
           overflow: "auto",
           whiteSpace: "pre-wrap",
           fontSize: "13px",
-          color: "#f2f2f2",
+          color: "#0d1117",
         }}
       >
         {error.message}
@@ -49,8 +49,8 @@ export default function Error({
       <button
         onClick={reset}
         style={{
-          background: "#bde85a",
-          color: "#0a0a0a",
+          background: "#f0892e",
+          color: "#0d1117",
           border: "none",
           padding: "10px 24px",
           cursor: "pointer",

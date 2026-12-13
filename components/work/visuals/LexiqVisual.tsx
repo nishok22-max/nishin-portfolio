@@ -3,7 +3,7 @@
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
 import { EASE_OUT } from "@/lib/motion";
-import type { VisualProps } from "@/components/sections/Work";
+import type { VisualProps } from "./types";
 import { useLoop } from "./useLoop";
 
 const CLAUSES = [

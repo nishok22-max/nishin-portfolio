@@ -2,7 +2,7 @@
 
 import { useRef } from "react";
 import { gsap, useGSAP } from "@/lib/gsap";
-import type { VisualProps } from "@/components/sections/Work";
+import type { VisualProps } from "./types";
 import { useLoop } from "./useLoop";
 
 const CX = 300;

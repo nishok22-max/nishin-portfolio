@@ -1,0 +1,316 @@
+/* ── Ice-slope manga palette ─────────────────────────────────────
+   Paper, ink, ice-blue screentone, and one warm accent. */
+.slope {
+  --paper: #f5f7f9;
+  --paper-shade: #e6eef4;
+  --ink: #0d1117;
+  --ink-soft: #3a4552; /* 9.6:1 on paper */
+  --ice: #8fb6d6;
+  --ice-deep: #4f7fa8;
+  --accent: #f0892e; /* skier scarf, CTAs, active stop only */
+  --panel-border: 3px;
+
+  position: relative;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  /* Going down the slope gets gradually colder and deeper. */
+  background: linear-gradient(180deg, #f5f7f9 0%, #eef3f7 35%, #e2ecf4 70%, #d3e3f0 100%);
+}
+
+.slope ::selection {
+  background: var(--accent);
+  color: var(--ink);
+}
+
+/* ── Panels and captions ───────────────────────────────────────── */
+.panel {
+  position: relative;
+  border: var(--panel-border) solid var(--ink);
+  background: var(--paper);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 28px));
+}
+.panel--flip {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), 0 100%);
+}
+
+.caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6em;
+  border: 2px solid var(--ink);
+  background: var(--paper);
+  padding: 0.35em 0.75em;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.caption b {
+  color: var(--paper);
+  background: var(--ink);
+  padding: 0.1em 0.45em;
+  font-weight: 500;
+}
+
+.display {
+  font-family: var(--font-display), Impact, sans-serif;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.prose-ink {
+  color: var(--ink-soft);
+}
+.prose-ink strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.chip {
+  display: inline-block;
+  border: 1.5px solid var(--ink);
+  padding: 0.2em 0.6em;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  letter-spacing: 0.04em;
+  background: var(--paper);
+}
+
+/* Placeholder content: visible in development only, clearly flagged. */
+.placeholder {
+  outline: 2px dashed var(--accent);
+  outline-offset: 4px;
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.ink-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  border: 2.5px solid var(--ink);
+  padding: 0.85em 1.4em;
+  font-weight: 600;
+  box-shadow: 5px 5px 0 var(--ink);
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+.ink-btn:hover {
+  transform: translate(2px, 2px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+.ink-btn:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--ink);
+}
+.ink-btn:focus-visible {
+  outline: 3px solid var(--ice-deep);
+  outline-offset: 4px;
+}
+.ink-btn--accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+.ink-btn--plain {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* ── Manga speech bubble ───────────────────────────────────────── */
+.bubble {
+  position: relative;
+  border: 2.5px solid var(--ink);
+  border-radius: 28px;
+  background: var(--paper);
+  padding: 1.4em 1.6em;
+}
+.bubble::after {
+  content: "";
+  position: absolute;
+  left: 48px;
+  bottom: -18px;
+  width: 26px;
+  height: 18px;
+  background: var(--paper);
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: skewX(-35deg);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+
+/* Dark "screen" inset for the animated project visuals. */
+.screen {
+  --bg: #0d1117;
+  --bg-elev: #151b24;
+  --fg: #f2f5f8;
+  --fg-muted: #9aa7b5;
+  --fg-dim: #8593a3;
+  --line: #222b36;
+  --line-strong: #33404f;
+  --accent: #8fb6d6;
+  position: relative;
+  background: var(--bg);
+  border: 3px solid var(--ink);
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+}
+
+/* Halftone shading on the lane mounds. */
+.tone {
+  background-image: radial-gradient(circle, var(--ice) 1.3px, transparent 1.6px);
+  background-size: 9px 9px;
+}
+
+/* ── Stops and lanes ───────────────────────────────────────────── */
+.stop + .stop {
+  margin-top: clamp(64px, 26vh, 300px);
+}
+
+/* Static lane skier: shown when the live ride is not running. */
+.lane-skier {
+  display: block;
+}
+html[data-ride] .lane-skier {
+  display: none;
+}
+/* The summit skier hands over to the riding skier once the ride starts. */
+html[data-ride] [data-skier],
+html[data-dropin] [data-skier] {
+  visibility: hidden;
+}
+
+/* ── Stop rail (desktop) ───────────────────────────────────────── */
+.rail a[aria-current="step"] .rail-dot {
+  background: var(--accent);
+  transform: scale(1.35);
+}
+.rail a[aria-current="step"] .rail-label {
+  opacity: 1;
+  transform: none;
+}
+.rail-dot {
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+.rail-label {
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+.rail a:hover .rail-label,
+.rail a:focus-visible .rail-label {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ink-btn,
+  .rail-dot,
+  .rail-label {
+    transition: none;
+  }
+}
+
+/* ── Riding skier: pose crossfades and a slow breath when idle ── */
+.pose-fade {
+  transition: opacity 0.16s linear;
+}
+.skier-breathe {
+  animation: skier-breathe 2.8s ease-in-out infinite;
+}
+@keyframes skier-breathe {
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pose-fade {
+    transition: none;
+  }
+  .skier-breathe {
+    animation: none;
+  }
+}
+
+/* ── Arrival moments (set by lib/slope/arrivals.ts) ─────────────── */
+/* The stop caption waits, then lands like an ink stamp: overshoot, small counter-tilt, settle. */
+html[data-arrivals] .stop:not([data-entered]) .stop-stamp {
+  opacity: 0;
+  transform: scale(1.3) rotate(-6deg);
+}
+[data-entered] .stop-stamp {
+  box-shadow: 3px 3px 0 0 var(--ink);
+  animation: stamp-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+@keyframes stamp-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.3) rotate(-6deg);
+  }
+  45% {
+    opacity: 1;
+    transform: scale(0.95) rotate(1deg);
+    box-shadow: 0 0 0 0 var(--ink);
+  }
+  70% {
+    transform: scale(1.02) rotate(-0.4deg);
+    box-shadow: 4px 4px 0 0 var(--ink);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+    box-shadow: 3px 3px 0 0 var(--ink);
+  }
+}
+
+/* Flag cloth flutters from the pole when the skier arrives. */
+.flag-cloth {
+  transform-origin: 6px 18px;
+}
+[data-arrived] .flag-cloth {
+  animation: flag-flutter 1.2s ease-out both;
+}
+@keyframes flag-flutter {
+  15% {
+    transform: skewY(-10deg) scaleX(0.86);
+  }
+  35% {
+    transform: skewY(7deg) scaleX(1.05);
+  }
+  55% {
+    transform: skewY(-4deg) scaleX(0.95);
+  }
+  75% {
+    transform: skewY(2deg) scaleX(1.01);
+  }
+  100% {
+    transform: none;
+  }
+}
+
+/* Journey's end: the lodge windows light up. */
+.lodge-window {
+  transition:
+    fill 0.9s ease 0.5s,
+    filter 0.9s ease 0.5s;
+}
+#lodge[data-arrived] .lodge-window {
+  fill: #ffd27a;
+  filter: drop-shadow(0 0 6px rgba(240, 137, 46, 0.8));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-entered] .stop-stamp,
+  [data-arrived] .flag-cloth {
+    animation: none;
+  }
+  .lodge-window {
+    transition: none;
+  }
+}
