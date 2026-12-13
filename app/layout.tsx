@@ -1,13 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import "@/styles/globals.css";
-import { sans, mono } from "@/lib/fonts";
+import "@/styles/slope.css";
+import { display, mono, sans } from "@/lib/fonts";
 import { site } from "@/content/site";
 import { LenisProvider } from "@/lib/lenis";
-import Nav from "@/components/ui/Nav";
-import NoiseOverlay from "@/components/ui/NoiseOverlay";
-import DotGrid from "@/components/ui/DotGrid";
-import ScrollProgress from "@/components/ui/ScrollProgress";
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -36,38 +33,26 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0A0A0A",
-  colorScheme: "dark",
+  themeColor: "#F5F7F9",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
 };
 
-/* Runs before paint: flags JS, motion preference, and whether the
-   once-per-session intro should play. */
-const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');var r=window.matchMedia('(prefers-reduced-motion: reduce)').matches;if(!r){d.classList.add('motion');var s=null;try{s=sessionStorage.getItem('nishok:intro')}catch(e){}if(!s){d.classList.add('intro')}}}catch(e){}})();`;
+/* Runs before paint: flags that JS is on and whether motion is allowed. */
+const bootScript = `(function(){try{var d=document.documentElement;d.classList.add('js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches){d.classList.add('motion')}}catch(e){}})();`;
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html
-      lang="en"
-      className={`${sans.variable} ${mono.variable}`}
-      style={{ backgroundColor: "#0a0a0a", color: "#f2f2f2" }}
-      suppressHydrationWarning
-    >
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${display.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: bootScript }} />
       </head>
-      <body style={{ backgroundColor: "#0a0a0a", color: "#f2f2f2" }} suppressHydrationWarning>
+      <body className="slope" suppressHydrationWarning>
         <a href="#main" className="skip-link">
           Skip to content
         </a>
-        <LenisProvider>
-          <DotGrid />
-          <Nav />
-          <ScrollProgress />
-          {children}
-          <NoiseOverlay />
-        </LenisProvider>
+        <LenisProvider>{children}</LenisProvider>
       </body>
     </html>
   );

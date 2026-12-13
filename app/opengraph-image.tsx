@@ -17,7 +17,7 @@ async function loadInter(text: string) {
 }
 
 export default async function OpengraphImage() {
-  const word = site.hero.wordmark;
+  const word = site.name.toUpperCase();
   const font = await loadInter(word).catch(() => null);
 
   return new ImageResponse(
@@ -29,11 +29,11 @@ export default async function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#0A0A0A",
-          backgroundImage: "radial-gradient(circle, #2E2E2E 1px, transparent 1.2px)",
+          background: "#F5F7F9",
+          backgroundImage: "radial-gradient(circle, #8FB6D6 1.4px, transparent 1.7px)",
           backgroundSize: "24px 24px",
           padding: 56,
-          color: "#8A8A8A",
+          color: "#3A4552",
           fontSize: 20,
           letterSpacing: 2,
         }}
@@ -50,7 +50,7 @@ export default async function OpengraphImage() {
             fontSize: 250,
             letterSpacing: -10,
             lineHeight: 1,
-            color: "#F2F2F2",
+            color: "#0D1117",
             justifyContent: "center",
           }}
         >
@@ -58,8 +58,8 @@ export default async function OpengraphImage() {
         </div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           <span>AI & SOFTWARE ENGINEER — CSE (AIML)</span>
-          <span style={{ display: "flex", alignItems: "center", color: "#bde85a" }}>
-            <span style={{ width: 10, height: 10, borderRadius: 10, background: "#bde85a", marginRight: 12 }} />
+          <span style={{ display: "flex", alignItems: "center", color: "#F0892E" }}>
+            <span style={{ width: 10, height: 10, borderRadius: 10, background: "#F0892E", marginRight: 12 }} />
             {site.available ? "AVAILABLE" : "PORTFOLIO"}
           </span>
         </div>
